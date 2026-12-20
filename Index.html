@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>Joram Wishes You a Merry Christmas!</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:Georgia,serif;
+ color:white;
+ text-align:center;
+ background:radial-gradient(ellipse at top,#193c65,#07152d 65%,#020817);
+}
+#snow{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:2;
+}
+.stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 10% 20%,white,transparent),
+ radial-gradient(2px 2px at 80% 15%,#ffe9a6,transparent),
+ radial-gradient(2px 2px at 50% 40%,white,transparent),
+ radial-gradient(2px 2px at 90% 70%,white,transparent),
+ radial-gradient(2px 2px at 25% 80%,#ffe9a6,transparent);
+ background-size:190px 190px;
+ opacity:.7;
+}
+.container{
+ position:relative;z-index:3;
+ width:min(94%,650px);
+ margin:auto;padding:35px 15px 45px;
+}
+.eyebrow{
+ color:#f5d98b;letter-spacing:4px;
+ font-size:12px;text-transform:uppercase;
+}
+h1{
+ color:#ffe8a0;
+ font-size:clamp(35px,8vw,57px);
+ line-height:1.15;
+ text-shadow:0 0 15px #e9bd61,0 0 35px #a66a21;
+ margin:15px 0;
+}
+.subtitle{font-size:17px;color:#e2e9f5;line-height:1.7}
+.tree{
+ position:relative;
+ font-size:clamp(115px,32vw,190px);
+ line-height:1.25;
+ margin:15px 0;
+ filter:drop-shadow(0 0 20px #d4a83b);
+ animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+ from{filter:drop-shadow(0 0 10px #c18c35)}
+ to{filter:drop-shadow(0 0 32px #ffdf82)}
+}
+.countdown-title{
+ color:#ffe4a0;font-size:17px;
+ margin-top:20px;
+}
+.countdown{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:9px;margin:20px 0;
+}
+.time{
+ background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,218,139,.45);
+ border-radius:13px;padding:15px 3px;
+ backdrop-filter:blur(8px);
+}
+.time strong{
+ display:block;font-size:clamp(24px,6vw,37px);
+ color:#ffe4a0;
+}
+.time span{font-size:11px;color:#d7e0ef}
+.message{
+ margin:25px auto;
+ line-height:1.8;font-size:16px;
+ color:#e9edf8;max-width:500px;
+}
+.gold{color:#ffdc88}
+button{
+ border:1px solid #f4d58a;
+ border-radius:30px;padding:13px 20px;
+ margin:6px;background:linear-gradient(135deg,#f5d78b,#b57b29);
+ color:#14203a;font-weight:bold;
+ font-size:14px;cursor:pointer;
+ box-shadow:0 4px 18px #0005;
+}
+button.secondary{
+ background:transparent;color:#ffe4a0;
+}
+button:active{transform:scale(.96)}
+.footer{
+ margin-top:35px;font-size:12px;
+ color:#9eafc8;letter-spacing:1px;
+}
+.decoration{color:#f4d58a;font-size:20px}
+</style>
+</head>
+
+<body>
+<canvas id="snow"></canvas>
+<div class="stars"></div>
+
+<main class="container">
+ <div class="eyebrow">A special Christmas greeting</div>
+
+ <div class="decoration">✦ ❄ ✦ ❄ ✦</div>
+
+ <h1>Joram Wishes You<br>
+ a Merry Christmas!</h1>
+
+ <p class="subtitle">
+ May your Christmas be filled with love,<br>
+ happiness, peace and endless blessings.
+ </p>
+
+ <div class="tree">🎄</div>
+
+ <div class="decoration">✨ 🎁 ✨</div>
+
+ <div class="countdown-title">
+ Christmas Day is coming in...
+ </div>
+
+ <div class="countdown">
+  <div class="time"><strong id="days">00</strong><span>DAYS</span></div>
+  <div class="time"><strong id="hours">00</strong><span>HOURS</span></div>
+  <div class="time"><strong id="minutes">00</strong><span>MINUTES</span></div>
+  <div class="time"><strong id="seconds">00</strong><span>SECONDS</span></div>
+ </div>
+
+ <div class="message">
+  <span class="gold">Dear Friend,</span><br>
+  As we celebrate this beautiful season,
+  may the light of Christmas brighten your path,
+  may joy fill your home, and may the coming
+  year bring you new opportunities and success.
+  <br><br>
+  <span class="gold">Wishing you and your loved ones
+  a wonderful Christmas!</span>
+ </div>
+
+ <button onclick="shareGreeting()">🎄 Share Christmas Wishes</button>
+ <br>
+ <button class="secondary" id="musicButton" onclick="toggleMusic()">♫ Play Christmas Music</button>
+
+ <div class="footer">
+  MADE WITH ❤️ BY JORAM<br><br>
+  ✨ MAY YOUR CHRISTMAS BE MAGICAL ✨
+ </div>
+</main>
+
+<script>
+// CHRISTMAS COUNTDOWN
+function updateCountdown(){
+ const now=new Date();
+ let year=now.getFullYear();
+ let christmas=new Date(year,11,25,0,0,0);
+
+ if(now>=christmas){
+  year++;
+  christmas=new Date(year,11,25,0,0,0);
+ }
+
+ const diff=christmas-now;
+ document.getElementById("days").textContent=
+  String(Math.floor(diff/86400000)).padStart(2,"0");
+ document.getElementById("hours").textContent=
+  String(Math.floor(diff/3600000)%24).padStart(2,"0");
+ document.getElementById("minutes").textContent=
+  String(Math.floor(diff/60000)%60).padStart(2,"0");
+ document.getElementById("seconds").textContent=
+  String(Math.floor(diff/1000)%60).padStart(2,"0");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// FALLING SNOW
+const canvas=document.getElementById("snow");
+const ctx=canvas.getContext("2d");
+let flakes=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ flakes=Array.from({length:100},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*3+1,
+  speed:Math.random()*1.5+.5,
+  drift:Math.random()-.5
+ }));
+}
+function snow(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="rgba(255,255,255,.8)";
+ flakes.forEach(f=>{
+  ctx.beginPath();
+  ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  ctx.fill();
+  f.y+=f.speed;
+  f.x+=f.drift;
+  if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width}
+  if(f.x>canvas.width)f.x=0;
+  if(f.x<0)f.x=canvas.width;
+ });
+ requestAnimationFrame(snow);
+}
+resize();
+snow();
+window.addEventListener("resize",resize);
+
+// ORIGINAL FESTIVE SOUND EFFECTS
+let audio=null;
+let musicTimer=null;
+let musicPlaying=false;
+let note=0;
+
+const melody=[523.25,659.25,783.99,659.25,
+ 587.33,698.46,880,698.46,
+ 523.25,659.25,783.99,1046.5];
+
+function playNote(){
+ if(!audio)return;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ osc.type="sine";
+ osc.frequency.value=melody[note%melody.length];
+ gain.gain.setValueAtTime(.0001,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.09,audio.currentTime+.04);
+ gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.35);
+ osc.connect(gain);
+ gain.connect(audio.destination);
+ osc.start();
+ osc.stop(audio.currentTime+.36);
+ note++;
+}
+
+async function toggleMusic(){
+ const button=document.getElementById("musicButton");
+ if(musicPlaying){
+  clearInterval(musicTimer);
+  musicPlaying=false;
+  button.textContent="♫ Play Christmas Music";
+  return;
+ }
+ const AudioContext=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContext)return;
+ audio=audio||new AudioContext();
+ await audio.resume();
+ playNote();
+ musicTimer=setInterval(playNote,420);
+ musicPlaying=true;
+ button.textContent="Ⅱ Pause Christmas Music";
+}
+
+// WHATSAPP SHARING
+async function shareGreeting(){
+ const message="🎄✨ Joram wishes you a Merry Christmas! Open this magical Christmas greeting: ";
+ const url=window.location.href;
+ if(navigator.share){
+  try{
+   await navigator.share({
+    title:"Joram Wishes You a Merry Christmas!",
+    text:message,
+    url:url
+   });
+  }catch(e){}
+ }else{
+  window.open(
+   "https://wa.me/?text="+encodeURIComponent(message+url),
+   "_blank"
+  );
+ }
+}
+</script>
+</body>
+</html>
